@@ -11,9 +11,12 @@ class Gpt4AllLLM(BaseLocalLLM):
     description: str = "GPT4ALL"
     model_path: str = "./local_models/ggml-gpt4all-j-v1.3-groovy.bin"
 
-    def generate_answer(self, messages: list[Message]) -> ChatCompletion:
+    def generate_answer(
+        self, messages: list[Message], temperature: float | None = None
+    ) -> ChatCompletion:
         llm = GPT4All(
             model=self.model_path,  # pyright: ignore reportPrivateUsage=none
+            temp=temperature,
         )
         return self._chat_completion_from_langchain_llm(llm=llm, messages=messages)
 

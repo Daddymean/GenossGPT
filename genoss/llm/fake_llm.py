@@ -12,7 +12,9 @@ class FakeLLM(BaseGenossLLM):
     name: str = FAKE_LLM_NAME
     description: str = "Fake LLM for testing purpose"
 
-    def generate_answer(self, messages: list[Message]) -> ChatCompletion:
+    def generate_answer(
+        self, messages: list[Message], temperature: float | None = None
+    ) -> ChatCompletion:
         llm = FakeListLLM(responses=["Hello from FakeLLM!"])
         return self._chat_completion_from_langchain_llm(llm=llm, messages=messages)
 

@@ -24,7 +24,7 @@ class RequestBody(BaseModel):
 async def post_chat_completions(
     # TODO: check if this is the correct way to use Body & Depends
     body: RequestBody = Body(...),  # noqa: B008
-    api_key: str = Depends(  # type: ignore[assignment] # noqa: B008
+    api_key: str = Depends(  # type: ignore[assignment]
         AuthHandler.check_auth_header, use_cache=False
     ),
 ) -> ChatCompletion:
@@ -43,5 +43,4 @@ async def post_chat_completions(
         f"Received chat completions request for {model.name} with messages {body.messages[-1].content}"
     )
 
-    # TODO: Add temperature to request body
-    return model.generate_answer(body.messages)
+    return model.generate_answer(body.messages, temperature=body.temperature)

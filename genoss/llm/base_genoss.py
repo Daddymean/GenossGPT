@@ -13,7 +13,9 @@ class BaseGenossLLM(BaseModel):
     description: str
 
     @abstractmethod
-    def generate_answer(self, messages: list[Message]) -> ChatCompletion:
+    def generate_answer(
+        self, messages: list[Message], temperature: float | None = None
+    ) -> ChatCompletion:
         pass
 
     def _chat_completion_from_langchain_llm(

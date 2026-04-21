@@ -21,8 +21,14 @@ class OpenAILLM(BaseGenossLLM):
             for message in messages
         ]
 
-    def generate_answer(self, messages: list[Message]) -> ChatCompletion:
-        llm = ChatOpenAI(model_name=self.model_name, openai_api_key=self.api_key)
+    def generate_answer(
+        self, messages: list[Message], temperature: float | None = None
+    ) -> ChatCompletion:
+        llm = ChatOpenAI(
+            model_name=self.model_name,
+            openai_api_key=self.api_key,
+            temperature=temperature,
+        )
 
         chat_messages = self._parse_messages_as_chat_messages(messages)
         response = llm(chat_messages)

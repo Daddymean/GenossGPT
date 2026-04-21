@@ -13,10 +13,18 @@ class BaseHuggingFaceHubLLM(BaseGenossLLM):
     api_key: str | None = None
     repo_id: str
 
-    def generate_answer(self, messages: list[Message]) -> ChatCompletion:
+    def generate_answer(
+        self, messages: list[Message], temperature: float | None = None
+    ) -> ChatCompletion:
         """Generate answer from prompt."""
+        model_kwargs = {}
+        if temperature is not None:
+            model_kwargs["temperature"] = temperature
+
         llm = HuggingFaceHub(
-            repo_id=self.repo_id, huggingfacehub_api_token=self.api_key
+            repo_id=self.repo_id,
+            huggingfacehub_api_token=self.api_key,
+            model_kwargs=model_kwargs,
         )
         return self._chat_completion_from_langchain_llm(llm=llm, messages=messages)
 
