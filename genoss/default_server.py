@@ -1,5 +1,3 @@
-import logging
-
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -32,9 +30,8 @@ async def validation_exception_handler(
     request: Request, exc: RequestValidationError
 ) -> JSONResponse:
     exc_str = f"{exc}".replace("\n", " ").replace("   ", " ")
-    logging.error(f"{request}: {exc_str}")
+    logger.error(f"Validation error for {request.method} {request.url.path}: {exc_str}")
     content = {"status_code": 10422, "message": exc_str, "data": None}
-    logger.error(f"Received request: {request}")
     return JSONResponse(
         content=content, status_code=status.HTTP_422_UNPROCESSABLE_ENTITY
     )

@@ -24,7 +24,7 @@ class RequestBody(BaseModel):
 async def post_chat_completions(
     # TODO: check if this is the correct way to use Body & Depends
     body: RequestBody = Body(...),  # noqa: B008
-    api_key: str = Depends(  # type: ignore[assignment] # noqa: B008
+    api_key: str = Depends(  # type: ignore[assignment]
         AuthHandler.check_auth_header, use_cache=False
     ),
 ) -> ChatCompletion:
