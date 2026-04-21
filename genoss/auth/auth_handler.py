@@ -1,12 +1,12 @@
+from typing import Annotated
+
 from fastapi import Header, HTTPException
 
 
 class AuthHandler:
     @staticmethod
     async def check_auth_header(
-        # TODO: check if this is the correct way to use Header
-        authorization: str
-        | None = Header(None),  # noqa: B008
+        authorization: Annotated[str | None, Header()] = None,
     ) -> str | None:
         if authorization is None:
             return None

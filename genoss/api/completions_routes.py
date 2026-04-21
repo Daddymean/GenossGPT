@@ -1,5 +1,6 @@
-from fastapi import APIRouter, Body, HTTPException
-from fastapi.params import Depends
+from typing import Annotated
+
+from fastapi import APIRouter, Body, Depends, HTTPException
 from pydantic import BaseModel
 
 from genoss.auth.auth_handler import AuthHandler
@@ -22,11 +23,8 @@ class RequestBody(BaseModel):
 
 @completions_router.post("/chat/completions", tags=["Chat Completions"])
 async def post_chat_completions(
-    # TODO: check if this is the correct way to use Body & Depends
-    body: RequestBody = Body(...),  # noqa: B008
-    api_key: str = Depends(  # type: ignore[assignment] # noqa: B008
-        AuthHandler.check_auth_header, use_cache=False
-    ),
+    body: Annotated[RequestBody, Body(...)],
+    api_key: Annotated[str, Depends(AuthHandler.check_auth_header, use_cache=False)],
 ) -> ChatCompletion:
     try:
         model = chat_completion_registry.build_model(
