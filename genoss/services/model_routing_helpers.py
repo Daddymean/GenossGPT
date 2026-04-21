@@ -5,6 +5,7 @@ We stick to the starlette.routing API as much as possible to have a known interf
 
 For the moment, we do not handle nested routes.
 """
+
 import re
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
