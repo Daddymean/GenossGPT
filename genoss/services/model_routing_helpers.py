@@ -23,7 +23,9 @@ class RouterException(Exception):
 
 
 class InvalidRouteParameters(ValueError, RouterException):
-    pass
+    def __init__(self, message: str, detail: Any = None) -> None:
+        super().__init__(message)
+        self.detail = detail
 
 
 class RouteNotFound(ValueError, RouterException):
@@ -181,14 +183,10 @@ class StandardModelRoute(AbstractRoute, Generic[ModelT], BaseModel):
                 **call_params, **route_params, **self.additional_params
             )
         except ValidationError as exception:
-            # TODO: We should probably think about a better exception
-            # that will raise a validation issue to genoss client.
-            # Examples could be, the model is not available
-            # for your current API key,
-            # or the model is not available anymore (deprecation).
             raise InvalidRouteParameters(
                 f"Failed to instantiate the model {self.model_class.__name__} "
-                f"from the provided parameters {call_params} {route_params} and {self.additional_params}."
+                f"from the provided parameters {call_params} {route_params} and {self.additional_params}.",
+                detail=exception.errors(),
             ) from exception
 
 

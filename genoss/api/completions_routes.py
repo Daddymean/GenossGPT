@@ -37,7 +37,9 @@ async def post_chat_completions(
         raise HTTPException(status_code=404, detail="Model not found") from exception
     except InvalidRouteParameters as exception:
         logger.exception(f"/chat/completion/ model could not be build for {body.model}")
-        raise HTTPException(status_code=404, detail="Model not found") from exception
+        raise HTTPException(
+            status_code=422, detail=exception.detail or str(exception)
+        ) from exception
 
     logger.info(
         f"Received chat completions request for {model.name} with messages {body.messages[-1].content}"
