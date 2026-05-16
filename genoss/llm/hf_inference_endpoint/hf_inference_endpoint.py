@@ -16,16 +16,17 @@ class HuggingFaceInferenceEndpointLLM(BaseGenossLLM, ABC):
     api_key: str | None = None
     endpoint_url: str
     description: str = "Hugging Face Inference API custom endpoint."
-    task: Literal[
-        "text-generation", "text-generation", "summarization"
-    ] = "text-generation"
+    task: Literal["text-generation", "summarization"] = "text-generation"
 
-    def generate_answer(self, messages: list[Message]) -> ChatCompletion:
+    def generate_answer(
+        self, messages: list[Message], temperature: float | None = None
+    ) -> ChatCompletion:
         """Generate answer from prompt."""
         llm = HuggingFaceEndpoint(
             endpoint_url=self.endpoint_url,
             huggingfacehub_api_token=self.api_key,
             task=self.task,
+            temperature=temperature,
         )
         return self._chat_completion_from_langchain_llm(llm=llm, messages=messages)
 
